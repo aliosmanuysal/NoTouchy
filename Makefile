@@ -1,4 +1,4 @@
-.PHONY: app universal run install icon previews clean
+.PHONY: app universal run install icon previews banner clean
 
 app:
 	@scripts/build-app.sh
@@ -19,6 +19,9 @@ icon:
 
 previews: app
 	build/NoTouchy.app/Contents/MacOS/NoTouchy --render-previews docs -lockMode keyboard -lifetimeAbsorbed 12480 -sounds YES
+
+banner:
+	@scripts/make-banner.sh
 
 clean:
 	rm -rf .build build

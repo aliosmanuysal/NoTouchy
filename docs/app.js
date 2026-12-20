@@ -96,7 +96,7 @@
 
   function setHint(key) {
     hintKey = key;
-    hint.textContent = NT.t(key);
+    if (hint) hint.textContent = NT.t(key);
   }
 
   function absorb() {
@@ -197,7 +197,7 @@
   // ---- copy button ----
   const copyBtn = document.getElementById("copyBtn");
   let copyKey = "copy";
-  copyBtn.addEventListener("click", async () => {
+  copyBtn?.addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText(document.getElementById("buildCmd").textContent);
       copyKey = "copied";
@@ -208,14 +208,14 @@
 
   // ---- header hairline once the page scrolls ----
   const header = document.getElementById("siteHeader");
-  const onScroll = () => header.classList.toggle("scrolled", scrollY > 8);
+  const onScroll = () => header?.classList.toggle("scrolled", scrollY > 8);
   addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
   // ---- language ----
   function localize() {
     setHint(hintKey);
-    copyBtn.textContent = NT.t(copyKey);
+    if (copyBtn) copyBtn.textContent = NT.t(copyKey);
   }
   document.addEventListener("nt:lang", localize);
   localize();

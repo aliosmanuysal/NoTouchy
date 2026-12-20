@@ -1,0 +1,73 @@
+<!doctype html>
+<!-- The README header and GitHub social preview, drawn with the website's own CSS and
+     keyboard so the two always match. Render it with scripts/make-banner.sh (make banner). -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="../docs/style.css">
+  <style>
+    html, body { width: 1280px; height: 640px; margin: 0; overflow: hidden; }
+    body { position: relative; background: var(--paper); }
+
+    .intro {
+      position: absolute;
+      left: 88px;
+      top: 0;
+      bottom: 0;
+      width: 500px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .intro img { width: 92px; height: 92px; margin-bottom: 30px; }
+    .intro h1 { font-size: 92px; letter-spacing: -0.045em; line-height: 1; max-width: none; }
+    .intro .tag {
+      margin: 22px 0 0;
+      max-width: 12.5em;
+      color: var(--graphite);
+      font-size: 33px;
+      line-height: 1.22;
+      letter-spacing: -0.018em;
+    }
+    .intro .meta { margin: 30px 0 0; color: var(--graphite); font-size: 19px; }
+
+    .stage { position: absolute; left: 640px; top: 96px; width: 800px; }
+    .stage .mac { width: 800px; }
+  </style>
+</head>
+<body>
+  <div class="intro">
+    <img src="../docs/img/icon-256.png" alt="">
+    <h1>NoTouchy</h1>
+    <p class="tag">Lock your Mac's keyboard while you clean it.</p>
+    <p class="meta">Free and open source, for macOS 14 and later.</p>
+  </div>
+
+  <div class="stage">
+    <div class="mac" id="mac">
+      <div class="lid">
+        <div class="screen">
+          <div class="status"><span class="dot"></span>Keyboard locked</div>
+          <div class="count" id="count">0</div>
+          <div class="count-label" id="countLabel">keys absorbed</div>
+        </div>
+      </div>
+      <div class="base">
+        <div class="well"><div class="kb" id="keyboard"></div></div>
+        <div class="trackpad"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../docs/app.js"></script>
+  <script>
+    // After the site's short typing demo has run, freeze a mid-clean moment.
+    setTimeout(() => {
+      document.getElementById("count").textContent = "1,337";
+      for (const code of ["KeyG", "KeyH", "KeyY"]) {
+        document.querySelector(`[data-code="${code}"]`).classList.add("down");
+      }
+    }, 2500);
+  </script>
+</body>
+</html>

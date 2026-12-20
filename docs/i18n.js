@@ -83,6 +83,14 @@
     "footer.source": "Kaynak kod",
     "footer.releases": "Sürümler",
     "footer.bug": "Hata bildir",
+    "footer.support": "Destek ol",
+
+    "support.title": "NoTouchy'ye destek olun",
+    "support.body": "NoTouchy ücretsizdir ve reklam içermez; böyle de kalacak. İşinize yaradıysa geliştirilmesine destek olabilirsiniz.",
+    "support.coffee": "Tek seferlik destek",
+    "support.patreon": "Aylık destek",
+    "bmc.message": "Bir kahve ısmarla 😉",
+    "bmc.description": "Buy Me a Coffee'de bana destek ol!",
   };
 
   // Text that app.js writes at runtime.
