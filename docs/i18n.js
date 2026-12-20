@@ -84,7 +84,8 @@
     "footer.releases": "Sürümler",
     "footer.bug": "Hata bildir",
     "footer.support": "Destek ol",
-    "footer.author": "Ali Osman Uysal tarafından geliştirildi",
+    "footer.author": "<a href=\"https://aliosman.dev/\" rel=\"me\">Ali Osman Uysal</a> tarafından geliştirildi",
+    "social.web": "Web sitesi: aliosman.dev",
     "social.label": "Ali Osman Uysal ile iletişim",
     "social.email": "E-posta: aliosmanuysall@gmail.com",
 

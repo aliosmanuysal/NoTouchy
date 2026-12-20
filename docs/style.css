@@ -506,6 +506,8 @@ h1 {
 .foot nav a:hover { color: var(--ink); text-decoration: underline; }
 .foot-author { margin-top: 22px; }
 .foot-author p { margin: 0; }
+.foot-author p a { color: var(--ink); text-decoration: none; }
+.foot-author p a:hover { text-decoration: underline; }
 .social { display: flex; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .social a {
   display: grid;
