@@ -84,6 +84,9 @@
     "footer.releases": "Sürümler",
     "footer.bug": "Hata bildir",
     "footer.support": "Destek ol",
+    "footer.author": "Ali Osman Uysal tarafından geliştirildi",
+    "social.label": "Ali Osman Uysal ile iletişim",
+    "social.email": "E-posta: aliosmanuysall@gmail.com",
 
     "support.title": "NoTouchy'ye destek olun",
     "support.body": "NoTouchy ücretsizdir ve reklam içermez; böyle de kalacak. İşinize yaradıysa geliştirilmesine destek olabilirsiniz.",
