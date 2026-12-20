@@ -1,192 +1,269 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>NoTouchy: clean your Mac without it freaking out</title>
-  <meta name="description" content="A free, open-source macOS app that locks your keyboard (and trackpad, if you want) while you clean it. No more waking the screen, opening Spotlight or typing ffffff into the group chat.">
-  <meta name="theme-color" content="#07060d">
-  <link rel="icon" type="image/png" href="img/favicon.png">
-  <link rel="apple-touch-icon" href="img/icon-256.png">
-
+  <title>NoTouchy: lock your Mac's keyboard while you clean it</title>
+  <meta name="description" content="A free, open-source macOS app that locks the keyboard and trackpad while you clean your MacBook, so nothing opens, changes or gets typed.">
+  <script>
+    // Pick the language before the first paint: ?lang= wins, then a saved choice, then the browser's first language.
+    (function () {
+      var root = document.documentElement, pick = null, saved = null;
+      try { pick = new URLSearchParams(location.search).get("lang"); } catch (e) {}
+      try { saved = localStorage.getItem("lang"); } catch (e) {}
+      var browser = (navigator.languages && navigator.languages[0]) || navigator.language || "en";
+      var lang = pick === "tr" || pick === "en" ? pick
+        : saved === "tr" || saved === "en" ? saved
+        : /^tr\b/i.test(browser) ? "tr" : "en";
+      root.lang = lang;
+      if (lang !== "en") {
+        root.setAttribute("data-i18n-pending", "");
+        setTimeout(function () { root.removeAttribute("data-i18n-pending"); }, 1500);
+      }
+    })();
+  </script>
+  <link rel="alternate" hreflang="en" href="https://aliosmanuysal.github.io/NoTouchy/?lang=en">
+  <link rel="alternate" hreflang="tr" href="https://aliosmanuysal.github.io/NoTouchy/?lang=tr">
+  <link rel="alternate" hreflang="x-default" href="https://aliosmanuysal.github.io/NoTouchy/">
+  <meta name="theme-color" content="#fafafb">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="NoTouchy: clean your Mac without it freaking out">
-  <meta property="og:description" content="Free, open-source macOS app that locks your keyboard and trackpad while you wipe them down.">
+  <meta property="og:title" content="NoTouchy: lock your Mac's keyboard while you clean it">
+  <meta property="og:description" content="A free, open-source macOS app that locks the keyboard and trackpad while you clean your MacBook.">
   <meta property="og:url" content="https://aliosmanuysal.github.io/NoTouchy/">
   <meta property="og:image" content="https://aliosmanuysal.github.io/NoTouchy/banner.png">
-  <meta property="og:image:width" content="1280">
-  <meta property="og:image:height" content="640">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="tr_TR">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://aliosmanuysal.github.io/NoTouchy/banner.png">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="apple-touch-icon" href="img/icon-256.png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <a class="skip" href="#modes">Skip to content</a>
+  <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
 
-  <header class="top">
-    <a class="brand" href="./" aria-label="NoTouchy home">
-      <img src="img/icon-256.png" alt="" width="36" height="36">
-      <span>NoTouchy</span>
-    </a>
-    <nav aria-label="Main">
-      <a href="#modes">Modes</a>
-      <a href="#install">Install</a>
-      <a href="#faq">FAQ</a>
-      <a class="gh" href="https://github.com/aliosmanuysal/NoTouchy">GitHub</a>
-    </nav>
+  <header class="site-header" id="siteHeader">
+    <div class="wrap bar">
+      <a class="brand" href="#top">
+        <img src="img/icon-256.png" width="28" height="28" alt="">
+        <span>NoTouchy</span>
+      </a>
+      <nav class="nav" aria-label="Main" data-i18n-attr="aria-label:nav.label">
+        <a href="#modes" data-i18n="nav.modes">Modes</a>
+        <a href="#install" data-i18n="nav.install">Install</a>
+        <a href="#faq" data-i18n="nav.faq">FAQ</a>
+        <a href="https://github.com/aliosmanuysal/NoTouchy">GitHub</a>
+      </nav>
+      <div class="lang" role="group" aria-label="Language" data-i18n-attr="aria-label:lang.label">
+        <button type="button" data-set-lang="en" aria-pressed="true" lang="en">EN</button>
+        <button type="button" data-set-lang="tr" aria-pressed="false" lang="tr">TR</button>
+      </div>
+      <a class="btn btn-small" href="https://github.com/aliosmanuysal/NoTouchy/releases/latest/download/NoTouchy.zip" data-i18n="nav.download">Download</a>
+    </div>
   </header>
 
-  <main>
-    <section class="hero" id="hero">
-      <h1>Go ahead.<br>Smash your keyboard.</h1>
-      <p class="lede">Nothing happens. That's NoTouchy: it locks your Mac's keyboard (and trackpad, if you want) so you can wipe it down without waking the screen, opening Spotlight or typing <i>ffffff</i> into the group chat.</p>
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="wrap hero-grid">
+        <h1 data-i18n="hero.title">Wipe every key. Nothing happens.</h1>
+        <p class="lede" data-i18n="hero.lede">NoTouchy locks your Mac's keyboard, and the trackpad if you want, while you clean it. No apps open, no shortcuts fire, volume and brightness stay put, and nothing gets typed into a chat.</p>
+        <div class="hero-side">
+          <div class="cta">
+            <a class="btn" href="https://github.com/aliosmanuysal/NoTouchy/releases/latest/download/NoTouchy.zip">
+              <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2.5v9m0 0L5.5 8M9 11.5 12.5 8M3 13.5v1A1.5 1.5 0 0 0 4.5 16h9a1.5 1.5 0 0 0 1.5-1.5v-1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span data-i18n="hero.download">Download for macOS</span>
+            </a>
+            <a class="text-link" href="https://github.com/aliosmanuysal/NoTouchy" data-i18n="hero.source">Source code on GitHub</a>
+          </div>
+          <p class="fine" data-i18n="hero.fine">Free and open source (MIT). Version 1.0, 1.6 MB. macOS 14 or later, Apple silicon and Intel.</p>
+        </div>
+      </div>
 
-      <div class="laptop" id="laptop">
-        <div class="lid">
-          <div class="screen">
-            <div class="pill"><span class="dot"></span><b>clean mode</b><span class="sep"></span>keyboard locked</div>
-            <div class="counter-wrap">
-              <div class="rings" id="rings" aria-hidden="true"></div>
+      <figure class="demo">
+        <div class="mac" id="mac" aria-hidden="true">
+          <div class="lid">
+            <div class="screen">
+              <div class="status"><span class="dot"></span>Keyboard locked</div>
               <div class="count" id="count">0</div>
               <div class="count-label" id="countLabel">keys absorbed</div>
             </div>
-            <p class="quip" id="quip">go ahead, smash it.</p>
+          </div>
+          <div class="base">
+            <div class="well"><div class="kb" id="keyboard"></div></div>
+            <div class="trackpad"></div>
           </div>
         </div>
-        <div class="deck">
-          <div class="keyboard" id="keyboard" role="img" aria-label="A MacBook keyboard. Press any key on your own keyboard, or tap these keys, and watch it get absorbed."></div>
+        <figcaption class="hint" id="hint" aria-live="polite">Try it: press any key on your keyboard. It's counted and blocked, just like in the app.</figcaption>
+      </figure>
+    </section>
+
+    <section class="section" id="modes">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 data-i18n="modes.title">Two modes</h2>
+          <p data-i18n="modes.intro">Pick one in the app window or from the menu bar, then click <strong>Start cleaning</strong>.</p>
         </div>
-        <div class="bubbles" id="bubbles" aria-hidden="true"></div>
+        <div class="modes">
+          <article class="mode">
+            <img src="img/lock-keyboard.jpg" width="1200" height="750" loading="lazy"
+                 alt="NoTouchy lock screen in keyboard mode, with the key counter and the press-and-hold unlock button"
+                 data-i18n-attr="alt:modes.kb.alt">
+            <h3 data-i18n="modes.kb.title">Keyboard only</h3>
+            <p data-i18n="modes.kb.body">Every key is blocked, including media, brightness and fn/Globe. The trackpad keeps working. You unlock by holding the on-screen button for 1.5 seconds, so a wipe across the trackpad won't open it.</p>
+          </article>
+          <article class="mode">
+            <img src="img/lock-everything.jpg" width="1200" height="750" loading="lazy"
+                 alt="NoTouchy lock screen in Everything mode, with a countdown ring"
+                 data-i18n-attr="alt:modes.all.alt">
+            <h3 data-i18n="modes.all.title">Keyboard and trackpad</h3>
+            <p data-i18n="modes.all.body">Both are locked and the pointer stays where it is. The lock lifts by itself after the time you pick: 30 seconds, or 1, 2 or 5 minutes.</p>
+          </article>
+        </div>
       </div>
-      <p class="hint" id="hint">Try it: every key you press on this page gets absorbed.</p>
-
-      <div class="cta">
-        <a class="btn primary" href="https://github.com/aliosmanuysal/NoTouchy/releases/latest/download/NoTouchy.zip">Download for macOS</a>
-        <a class="btn ghost" href="https://github.com/aliosmanuysal/NoTouchy">View the source</a>
-      </div>
-      <p class="fine">Free and open source. macOS 14 or newer, Apple Silicon and Intel.</p>
     </section>
 
-    <section class="modes" id="modes" aria-labelledby="modes-title">
-      <div class="modes-shot">
-        <img src="img/main-window.jpg" alt="The NoTouchy window: choose Keyboard or Everything, pick an auto-unlock time, press Start cleaning." width="480" height="597" loading="lazy">
-      </div>
-      <div class="modes-copy">
-        <h2 id="modes-title">Pick how numb your Mac goes</h2>
-        <article class="mode">
-          <img src="img/lock-keyboard.jpg" alt="Keyboard mode lock screen with a hold-to-unlock button" width="1440" height="900" loading="lazy">
+    <section class="section" id="unlock">
+      <div class="wrap split">
+        <div class="section-head">
+          <h2 data-i18n="exits.title">Three ways out</h2>
+          <p data-i18n="exits.note">If NoTouchy quits or crashes, your keyboard comes back right away. The lock only exists while the app is running.</p>
+        </div>
+        <dl class="rows">
           <div>
-            <h3>Keyboard</h3>
-            <p>Every key stops working: letters, modifiers, F-keys, brightness, volume, media, Spotlight, Dictation, Globe. The trackpad stays awake, so you unlock by pressing and holding the button on screen.</p>
+            <dt data-i18n="exits.hold.title">Hold the button</dt>
+            <dd data-i18n="exits.hold.body">Press and hold the unlock button for 1.5 seconds. Available when only the keyboard is locked.</dd>
           </div>
-        </article>
-        <article class="mode">
-          <img src="img/lock-everything.jpg" alt="Everything mode lock screen with a countdown ring" width="1440" height="900" loading="lazy">
           <div>
-            <h3>Everything</h3>
-            <p>Keyboard and trackpad both locked, cursor frozen. Wipe the whole deck. It unlocks itself after 30 seconds, 1, 2 or 5 minutes.</p>
+            <dt data-i18n="exits.timer.title">Let the timer run out</dt>
+            <dd data-i18n="exits.timer.body">Always set when the trackpad is locked, optional otherwise.</dd>
           </div>
-        </article>
+          <div>
+            <dt data-i18n="exits.cmd.title">Hold both <kbd>⌘</kbd> keys for 3 seconds</dt>
+            <dd data-i18n="exits.cmd.body">The emergency exit. Left and right Command together, nothing else. Works in both modes.</dd>
+          </div>
+        </dl>
       </div>
     </section>
 
-    <section class="exits" aria-labelledby="exits-title">
-      <h2 id="exits-title">Three ways out, always</h2>
-      <ul class="exit-list">
-        <li>
-          <span class="exit-visual hold" aria-hidden="true"><span></span></span>
-          <div><h3>Hold the button</h3><p>Press and hold for 1.5 seconds. A wipe across the trackpad won't trigger it.</p></div>
-        </li>
-        <li>
-          <span class="exit-visual timer" aria-hidden="true">0:42</span>
-          <div><h3>Let the timer run out</h3><p>Required in Everything mode, optional in Keyboard mode.</p></div>
-        </li>
-        <li>
-          <span class="exit-visual keys" aria-hidden="true"><kbd>⌘</kbd><kbd>⌘</kbd></span>
-          <div><h3>Hold both ⌘ keys for 3 seconds</h3><p>The emergency exit. Left ⌘ plus right ⌘, nothing else. Works in both modes.</p></div>
-        </li>
-      </ul>
-      <p class="safety">And if NoTouchy ever crashes or gets force-quit, your keyboard comes back instantly. The lock only exists while the app is running.</p>
+    <section class="section" id="details">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 data-i18n="details.title">The details</h2>
+        </div>
+        <div class="details">
+          <div>
+            <h3 data-i18n="details.dust.title">Shows the dust</h3>
+            <p data-i18n="details.dust.body">The lock screen is nearly black, so smudges on the display stand out. One click switches it to white.</p>
+          </div>
+          <div>
+            <h3 data-i18n="details.caps.title">Caps Lock stays as it was</h3>
+            <p data-i18n="details.caps.body">The keyboard toggles Caps Lock in hardware even when the key is blocked. NoTouchy switches it back when you're done.</p>
+          </div>
+          <div>
+            <h3 data-i18n="details.awake.title">The display stays on</h3>
+            <p data-i18n="details.awake.body">No dimming and no sleep while you clean.</p>
+          </div>
+          <div>
+            <h3 data-i18n="details.screens.title">Every display</h3>
+            <p data-i18n="details.screens.body">External monitors are covered too.</p>
+          </div>
+          <div>
+            <h3 data-i18n="details.start.title">Start it from anywhere</h3>
+            <p data-i18n="details.start.body">Press <kbd>⌃</kbd><kbd>⌥</kbd><kbd>⌘</kbd><kbd>L</kbd> or use the menu bar icon.</p>
+          </div>
+          <div>
+            <h3 data-i18n="details.privacy.title">Counts, never records</h3>
+            <p data-i18n="details.privacy.body">No network access and no logs. It knows how many keys you pressed, not which ones.</p>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section class="details" aria-labelledby="details-title">
-      <h2 id="details-title">Small things it gets right</h2>
-      <dl>
-        <div><dt>Smudge finder</dt><dd>The lock screen is near-black, so dust and fingerprints on the display stand out. One click flips it to white.</dd></div>
-        <div><dt>Caps Lock comes back</dt><dd>Caps Lock toggles in hardware even when blocked. NoTouchy restores it to how it was.</dd></div>
-        <div><dt>The screen stays on</dt><dd>No display sleep while you're mid-wipe.</dd></div>
-        <div><dt>Start from anywhere</dt><dd>Press <kbd>⌃</kbd><kbd>⌥</kbd><kbd>⌘</kbd><kbd>L</kbd>, or use the menu bar icon.</dd></div>
-        <div><dt>Every display</dt><dd>External monitors get covered too.</dd></div>
-        <div><dt>Counts, never records</dt><dd>No network code, no logging. It knows how many keys you pressed, never which ones.</dd></div>
-      </dl>
-    </section>
-
-    <section class="install" id="install" aria-labelledby="install-title">
-      <h2 id="install-title">Install in a minute</h2>
-      <ol class="steps">
-        <li>
-          <h3>Download and unzip</h3>
-          <p>Grab <a href="https://github.com/aliosmanuysal/NoTouchy/releases/latest/download/NoTouchy.zip">NoTouchy.zip</a> and drag <b>NoTouchy.app</b> into Applications.</p>
-        </li>
-        <li>
-          <h3>Open it anyway</h3>
-          <p>NoTouchy isn't notarized by Apple, so macOS asks first. On macOS 15 or newer, click <b>Done</b>, then <b>System Settings → Privacy &amp; Security → Open Anyway</b>. On macOS 14, right-click the app and choose <b>Open</b>.</p>
-        </li>
-        <li>
-          <h3>Allow Accessibility</h3>
-          <p>Click <b>Grant access</b> in NoTouchy and switch it on under <b>Privacy &amp; Security → Accessibility</b>. macOS only lets apps block keys with this permission.</p>
-        </li>
-      </ol>
-      <div class="source">
-        <p>Rather build it yourself? You'll need Xcode.</p>
-        <div class="code">
-          <pre><code id="buildCmd">git clone https://github.com/aliosmanuysal/NoTouchy.git
+    <section class="section band" id="install">
+      <div class="wrap split">
+        <div class="section-head">
+          <h2 data-i18n="install.title">Install</h2>
+          <p data-i18n="install.intro">About a minute, and only once.</p>
+          <img class="app-shot" src="img/main-window.jpg" width="960" height="1194" loading="lazy"
+               alt="The NoTouchy window with the two modes, the auto-unlock times and the Start cleaning button"
+               data-i18n-attr="alt:install.shot.alt">
+        </div>
+        <div>
+          <ol class="steps">
+            <li>
+              <h3 data-i18n="install.s1.title">Download and move to Applications</h3>
+              <p data-i18n="install.s1.body">Download <a href="https://github.com/aliosmanuysal/NoTouchy/releases/latest/download/NoTouchy.zip">NoTouchy.zip</a>, open it, and drag <strong>NoTouchy</strong> into your Applications folder.</p>
+            </li>
+            <li>
+              <h3 data-i18n="install.s2.title">Open it the first time</h3>
+              <p data-i18n="install.s2.body">NoTouchy isn't notarized by Apple, so macOS asks first. On macOS 15 or later, click <strong>Done</strong>, then open <strong>System Settings → Privacy &amp; Security</strong> and click <strong>Open Anyway</strong>. On macOS 14, right-click the app and choose <strong>Open</strong>.</p>
+            </li>
+            <li>
+              <h3 data-i18n="install.s3.title">Allow Accessibility</h3>
+              <p data-i18n="install.s3.body">Click <strong>Grant access</strong> in NoTouchy and turn it on under <strong>Privacy &amp; Security → Accessibility</strong>. macOS only lets an app block keys with this permission.</p>
+            </li>
+          </ol>
+          <div class="source">
+            <div class="source-head">
+              <p data-i18n="install.build">Rather build it yourself? You'll need Xcode.</p>
+              <button class="copy" type="button" id="copyBtn">Copy</button>
+            </div>
+            <pre><code id="buildCmd">git clone https://github.com/aliosmanuysal/NoTouchy.git
 cd NoTouchy &amp;&amp; make install</code></pre>
-          <button type="button" class="copy" data-copy="buildCmd">Copy</button>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="faq" id="faq" aria-labelledby="faq-title">
-      <h2 id="faq-title">Questions</h2>
-      <details>
-        <summary>Can it block the Touch ID / power button?</summary>
-        <p>No app can. That button is handled by the hardware, and pressing it locks or sleeps your Mac. Wipe it gently, or wipe it last.</p>
-      </details>
-      <details>
-        <summary>What if something goes wrong while I'm locked?</summary>
-        <p>Hold left ⌘ and right ⌘ for 3 seconds. If the app crashes or freezes, macOS removes the lock on its own and your keyboard works right away.</p>
-      </details>
-      <details>
-        <summary>Does it record what I type?</summary>
-        <p>No. NoTouchy has no network code and never stores which keys you press. It saves only your settings and the all-time counter. The <a href="https://github.com/aliosmanuysal/NoTouchy">source is public</a>, so you can check.</p>
-      </details>
-      <details>
-        <summary>Why is the Caps Lock light blinking?</summary>
-        <p>Caps Lock lives in the keyboard hardware, so its light can still toggle. NoTouchy remembers the state and puts it back when you unlock.</p>
-      </details>
-      <details>
-        <summary>macOS says it can't verify the app. Is it safe?</summary>
-        <p>Apple charges a yearly fee to notarize apps, and NoTouchy is a free hobby project. The full source is on GitHub, and you can build it yourself with one command if you prefer.</p>
-      </details>
+    <section class="section" id="faq">
+      <div class="wrap split">
+        <div class="section-head">
+          <h2 data-i18n="faq.title">Questions</h2>
+        </div>
+        <div class="faq">
+          <details>
+            <summary data-i18n="faq.touchid.q">Can it block the Touch ID button?</summary>
+            <p data-i18n="faq.touchid.a">No app can. That button is handled by the hardware, and pressing it locks or sleeps your Mac. Wipe it last, gently.</p>
+          </details>
+          <details>
+            <summary data-i18n="faq.wrong.q">What if something goes wrong while it's locked?</summary>
+            <p data-i18n="faq.wrong.a">Hold left <kbd>⌘</kbd> and right <kbd>⌘</kbd> together for 3 seconds. And if the app quits or crashes, macOS removes the lock immediately.</p>
+          </details>
+          <details>
+            <summary data-i18n="faq.record.q">Does it record what I type?</summary>
+            <p data-i18n="faq.record.a">No. It counts presses to show the number on screen and ignores which keys they were. There's no network code, and the source is on GitHub if you want to check.</p>
+          </details>
+          <details>
+            <summary data-i18n="faq.caps.q">Why does the Caps Lock light change?</summary>
+            <p data-i18n="faq.caps.a">The keyboard toggles Caps Lock in hardware before any app sees the press. NoTouchy puts it back when you unlock.</p>
+          </details>
+          <details>
+            <summary data-i18n="faq.safe.q">macOS says it can't verify the app. Is it safe?</summary>
+            <p data-i18n="faq.safe.a">The warning appears because the app isn't notarized, which requires a paid Apple developer account. All of the code is on GitHub, and you can build the app yourself with one command.</p>
+          </details>
+          <details>
+            <summary data-i18n="faq.macs.q">Which Macs does it run on?</summary>
+            <p data-i18n="faq.macs.a">Any Mac with macOS 14 Sonoma or later, with Apple silicon or Intel. The download is a universal app.</p>
+          </details>
+        </div>
+      </div>
     </section>
   </main>
 
-  <footer class="foot">
-    <img src="img/icon-256.png" alt="" width="44" height="44">
-    <p>NoTouchy is free and open source under the <a href="https://github.com/aliosmanuysal/NoTouchy/blob/main/LICENSE">MIT license</a>.</p>
-    <p class="foot-links">
-      <a href="https://github.com/aliosmanuysal/NoTouchy">Source</a>
-      <a href="https://github.com/aliosmanuysal/NoTouchy/releases">Releases</a>
-      <a href="https://github.com/aliosmanuysal/NoTouchy/issues/new">Report a bug</a>
-    </p>
-    <p class="made">made with 🫧 for crumb-filled keyboards everywhere</p>
+  <footer class="site-footer">
+    <div class="wrap foot">
+      <p class="foot-brand">
+        <img src="img/favicon.png" width="20" height="20" alt="">
+        <span data-i18n="footer.license">NoTouchy is free and open source under the MIT license.</span>
+      </p>
+      <nav aria-label="Project" data-i18n-attr="aria-label:footer.label">
+        <a href="https://github.com/aliosmanuysal/NoTouchy" data-i18n="footer.source">Source code</a>
+        <a href="https://github.com/aliosmanuysal/NoTouchy/releases" data-i18n="footer.releases">Releases</a>
+        <a href="https://github.com/aliosmanuysal/NoTouchy/issues" data-i18n="footer.bug">Report a bug</a>
+      </nav>
+    </div>
   </footer>
 
-  <script src="app.js" defer></script>
+  <script src="i18n.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
